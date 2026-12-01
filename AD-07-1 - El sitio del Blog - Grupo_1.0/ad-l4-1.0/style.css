@@ -3,3 +3,24 @@ html {
     width: 100%;
   }
   
+  .footer{
+    background-color:#222;
+    color:white;
+    text-align:left;
+    padding:20px;
+    margin-top:40px;
+}
+
+.footer ul{
+    list-style:none;
+    padding:0;
+}
+
+.footer a{
+    color:#4da6ff;
+    text-decoration:none;
+}
+
+.footer a:hover{
+    text-decoration:underline;
+}
