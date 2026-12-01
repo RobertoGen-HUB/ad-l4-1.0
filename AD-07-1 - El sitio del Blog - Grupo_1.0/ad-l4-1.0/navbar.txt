@@ -2,9 +2,9 @@
     <img src="Pic/emblema-circular-hoja-verde.avif" img class="logo"><h1 class="h1">Fauna de los bosques de Mexico</h1></a>
     <nav class="navbar" aria-label="Navegación principal">
       <ul class="nav-list">
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#quienessomos">¿Quienes somos?</a></li>
-        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="Quienes-somos.html">¿Quienes somos?</a></li>
+        <li><a href="contactos.html">Contacto</a></li>
       </ul>
     </nav>
   </header>
