@@ -14,4 +14,162 @@
    <h2>Nuestros numeros:</h2>
    <p>5513208010</p>
    <p>5620001345</p>
+
+      <!-- Tarjeta 3: Dirección -->
+      <article class="card">
+        <div class="card-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <h2>Visítanos</h2>
+        <p><i class="fas fa-tree"></i> Centro de Naturaleza</p>
+        <p><i class="fas fa-location-dot"></i> Av. de los Bosques 42,<br> 28001 Madrid, España</p>
+        <p><i class="fas fa-mail-bulk"></i> CP: 28001</p>
+        <div class="horario"><i class="fas fa-seedling"></i> Sede central</div>
+      </article>
+    </section>
+
+    <!-- FORMULARIO DE CONTACTO -->
+    <div class="form-wrapper">
+      <h2><i class="fas fa-paper-plane"></i> Envíanos un mensaje</h2>
+      <p>¿Tienes preguntas sobre conservación, voluntariado o simplemente quieres saludar? Completa el formulario y te responderemos pronto.</p>
+
+      <form class="contact-form" id="contactForm" action="#" method="POST">
+        <div class="form-group">
+          <label for="nombre"><i class="fas fa-user"></i> Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana García" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email"><i class="fas fa-envelope"></i> Correo electrónico</label>
+          <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="asunto"><i class="fas fa-tag"></i> Asunto</label>
+          <input type="text" id="asunto" name="asunto" placeholder="Ej. Voluntariado, información, sugerencia...">
+        </div>
+
+        <div class="form-group">
+          <label for="mensaje"><i class="fas fa-comment-dots"></i> Mensaje</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos tu consulta o propuesta..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          <i class="fas fa-feather-alt"></i> Enviar mensaje
+        </button>
+
+        <div id="formFeedback" role="status">
+          <i class="fas fa-check-circle"></i> <span id="feedbackText">¡Mensaje enviado! Gracias por contactarnos.</span>
+        </div>
+      </form>
+    </div>
+
+    <!-- INFO EXTRA: correo directo -->
+    <div class="extra-info">
+      <div class="info-block">
+        <i class="fas fa-hand-holding-heart"></i>
+        <span>¿Quieres colaborar?</span> <a href="mailto:colabora@naturalezaviva.org" style="font-weight:700;">colabora@naturalezaviva.org</a>
+      </div>
+      <div class="info-block">
+        <i class="fas fa-shield-alt"></i>
+        <span>Protección de datos:</span> <a href="mailto:privacidad@naturalezaviva.org">privacidad@naturalezaviva.org</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- JAVASCRIPT: validación y simulación de envío -->
+  <script>
+    (function() {
+      const form = document.getElementById('contactForm');
+      const feedbackDiv = document.getElementById('formFeedback');
+      const feedbackText = document.getElementById('feedbackText');
+
+      // Aseguramos que el div de feedback esté oculto inicialmente
+      feedbackDiv.style.display = 'none';
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault(); // Evitamos el envío real para demostración
+
+        // Validar campos requeridos manualmente (aunque HTML5 ya ayuda)
+        const nombre = document.getElementById('nombre').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const mensaje = document.getElementById('mensaje').value.trim();
+
+        if (!nombre || !email || !mensaje) {
+          // Mostrar mensaje de error personalizado
+          feedbackText.textContent = 'Por favor, completa todos los campos obligatorios (nombre, email y mensaje).';
+          feedbackDiv.style.display = 'flex';
+          feedbackDiv.style.background = '#ffe6e6';
+          feedbackDiv.style.borderColor = '#f5b5b5';
+          feedbackDiv.style.color = '#a13030';
+          // Pequeño timeout para restaurar color después de 3s (opcional)
+          setTimeout(() => {
+            feedbackDiv.style.background = '#e6f3db';
+            feedbackDiv.style.borderColor = '#b8d9a0';
+            feedbackDiv.style.color = '#1b4a2a';
+          }, 3000);
+          return;
+        }
+
+        // Validación básica de email (solo si no está vacío)
+        if (!email.includes('@') || !email.includes('.')) {
+          feedbackText.textContent = 'Por favor, introduce un correo electrónico válido.';
+          feedbackDiv.style.display = 'flex';
+          feedbackDiv.style.background = '#ffe6e6';
+          feedbackDiv.style.borderColor = '#f5b5b5';
+          feedbackDiv.style.color = '#a13030';
+          setTimeout(() => {
+            feedbackDiv.style.background = '#e6f3db';
+            feedbackDiv.style.borderColor = '#b8d9a0';
+            feedbackDiv.style.color = '#1b4a2a';
+          }, 3000);
+          return;
+        }
+
+        // Simulamos un envío exitoso
+        feedbackText.textContent = '¡Mensaje enviado! Gracias por contactarnos, ' + nombre + '. Te responderemos a ' + email + ' muy pronto.';
+        feedbackDiv.style.display = 'flex';
+        feedbackDiv.style.background = '#e6f3db';
+        feedbackDiv.style.borderColor = '#b8d9a0';
+        feedbackDiv.style.color = '#1b4a2a';
+
+        // Limpiamos el formulario (opcional, pero buena práctica después de enviar)
+        form.reset();
+
+        // Ocultar el mensaje después de 6 segundos
+        setTimeout(() => {
+          feedbackDiv.style.display = 'none';
+        }, 6000);
+      });
+
+      // Pequeño detalle: al hacer foco en los campos, el borde cambia (ya está en CSS)
+    })();
+
+<footer class="footer">
+    <div>
+        <h3>Integrantes</h3>
+    </div>
+
+     <div>
+        <h3>Contacto</h3>
+        <p>
+            <a href="mailto:fauna@blogtecno.com">
+                fauna@blogtecno.com
+            </a>
+        </p>
+    </div>
+
+    <div>
+        <h3>Nuestro Proyecto</h3>
+        <p>Fauna de los Bosques de México</p>
+    </div>
+
+    <p>2026 Fauna de los Bosques de México. Todos los derechos reservados.</p>
+
+  </footer>
+
+
+  </script>
+
 </body>
+</html>
+>>>>>>> dd684989c6f61196f2c0b6dabb8ceef7bf895d5a
