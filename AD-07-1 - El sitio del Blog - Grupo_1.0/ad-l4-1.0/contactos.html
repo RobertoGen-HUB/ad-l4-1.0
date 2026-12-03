@@ -5,13 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fauna de los Bosques de México</title> 
   <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="style_navbar.css">
+  <link rel="stylesheet" href="style_navbar.css">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <!-- Iconos FontAwesome (por si los usas en el header/footer) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+  <style>
+    
+    :root {
+      --verde-claro: #94FD83;
+      --verde-menta: #7DF971;
+      --verde-medio: #67B05B;
+      --verde-oscuro: #4F8746;
+      --verde-bosque: #375E31;
+    }
+
+    
+    .tarjeta-contacto {
+      background-color: var(--verde-menta); 
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin-top: 30px;
+      margin-bottom: 30px;
+    }
+
+    .tarjeta-contacto h3 {
+      color: #4a4a4a; 
+      font-weight: normal;
+    }
+
+    .tarjeta-contacto p {
+      color: #1a1a1a;
+      font-size: 1.1rem;
+    }
+  </style>
 </head>
 <body>
    <header class="header">
-    <img src="Pic/emblema-circular-hoja-verde.avif" img class="logo"><h1 class="h1">Fauna de los bosques de Mexico</h1></a>
+    <img src="Pic/emblema-circular-hoja-verde.avif" img class="logo" alt="Logo"><h1 class="h1">Fauna de los bosques de Mexico</h1>
     <nav class="navbar" aria-label="Navegación principal">
       <ul class="nav-list">
         <li><a href="index.html">Inicio</a></li>
@@ -20,136 +53,29 @@
       </ul>
     </nav>
   </header>
-  <h1>Contactanos!</h1>
-  <h3>Nuestros correos:</h3>
-  <p>Correo: fauna.bosques.mex@gmail.com</p>
-   <p>Correo: bosques.mex@gmail.com</p>
-   <h3>Nuestros numeros:</h3>
-   <p>5513208010</p>
-   <p>5620001345</p>
 
-      <!-- Tarjeta 3: Dirección -->
-      <article class="card">
-        <h3>Visítanos</h3>
-        <p><i class="fas fa-tree"></i>Fauna bosques de Mexico</p>
-        <p><i class="fas fa-location-dot"></i> Av. de los Bosques 42,<br> 28001 Ciudad de Mexico</p>
-        <p><i class="fas fa-mail-bulk"></i> CP: 28001</p>
-        <div class="horario"><i class="fas fa-seedling"></i> Sede central</div>
-      </article>
-    </section>
-
-    <!-- FORMULARIO DE CONTACTO -->
-    <div class="form-wrapper">
-      <h3><i class="fas fa-paper-plane"></i> Envíanos un mensaje</h3>
-      <p>¿Tienes preguntas sobre conservación, voluntariado o simplemente quieres saludar? Completa el formulario y te responderemos pronto.</p>
-
-      <form class="contact-form" id="contactForm" action="#" method="POST">
-        <div class="form-group">
-          <label for="nombre"><i class="fas fa-user"></i> Nombre completo</label>
-          <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana García" required>
-        </div>
-
-        <div class="form-group">
-          <label for="email"><i class="fas fa-envelope"></i> Correo electrónico</label>
-          <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required>
-        </div>
-
-        <div class="form-group">
-          <label for="asunto"><i class="fas fa-tag"></i> Asunto</label>
-          <input type="text" id="asunto" name="asunto" placeholder="Ej. Voluntariado, información, sugerencia...">
-        </div>
-
-        <div class="form-group">
-          <label for="mensaje"><i class="fas fa-comment-dots"></i> Mensaje</label>
-          <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos tu consulta o propuesta..." required></textarea>
-        </div>
-
-        <button type="submit" class="btn-submit">
-          <i class="fas fa-feather-alt"></i> Enviar mensaje
-        </button>
-
-        <div id="formFeedback" role="status">
-          <i class="fas fa-check-circle"></i> <span id="feedbackText">¡Mensaje enviado! Gracias por contactarnos.</span>
-        </div>
-      </form>
+  <main class="container">
+    <h1>Contactanos!</h1>
+    
+   
+    <div class="tarjeta-contacto">
+      <h3>Nuestros correos:</h3>
+      <p>Correo: fauna.bosques.mex@gmail.com</p>
+      <p>Correo: bosques.mex@gmail.com</p>
+      
+      <h3 class="mt-4">Nuestros numeros:</h3>
+      <p>5513208010</p>
+      <p>5620001345</p>
     </div>
 
   </main>
 
-  <!-- JAVASCRIPT: validación y simulación de envío -->
-  <script>
-    (function() {
-      const form = document.getElementById('contactForm');
-      const feedbackDiv = document.getElementById('formFeedback');
-      const feedbackText = document.getElementById('feedbackText');
-
-      // Aseguramos que el div de feedback esté oculto inicialmente
-      feedbackDiv.style.display = 'none';
-
-      form.addEventListener('submit', function(e) {
-        e.preventDefault(); // Evitamos el envío real para demostración
-
-        // Validar campos requeridos manualmente (aunque HTML5 ya ayuda)
-        const nombre = document.getElementById('nombre').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const mensaje = document.getElementById('mensaje').value.trim();
-
-        if (!nombre || !email || !mensaje) {
-          // Mostrar mensaje de error personalizado
-          feedbackText.textContent = 'Por favor, completa todos los campos obligatorios (nombre, email y mensaje).';
-          feedbackDiv.style.display = 'flex';
-          feedbackDiv.style.background = '#ffe6e6';
-          feedbackDiv.style.borderColor = '#f5b5b5';
-          feedbackDiv.style.color = '#a13030';
-          // Pequeño timeout para restaurar color después de 3s (opcional)
-          setTimeout(() => {
-            feedbackDiv.style.background = '#e6f3db';
-            feedbackDiv.style.borderColor = '#b8d9a0';
-            feedbackDiv.style.color = '#1b4a2a';
-          }, 3000);
-          return;
-        }
-
-        // Validación básica de email (solo si no está vacío)
-        if (!email.includes('@') || !email.includes('.')) {
-          feedbackText.textContent = 'Por favor, introduce un correo electrónico válido.';
-          feedbackDiv.style.display = 'flex';
-          feedbackDiv.style.background = '#ffe6e6';
-          feedbackDiv.style.borderColor = '#f5b5b5';
-          feedbackDiv.style.color = '#a13030';
-          setTimeout(() => {
-            feedbackDiv.style.background = '#e6f3db';
-            feedbackDiv.style.borderColor = '#b8d9a0';
-            feedbackDiv.style.color = '#1b4a2a';
-          }, 3000);
-          return;
-        }
-
-        // Simulamos un envío exitoso
-        feedbackText.textContent = '¡Mensaje enviado! Gracias por contactarnos, ' + nombre + '. Te responderemos a ' + email + ' muy pronto.';
-        feedbackDiv.style.display = 'flex';
-        feedbackDiv.style.background = '#e6f3db';
-        feedbackDiv.style.borderColor = '#b8d9a0';
-        feedbackDiv.style.color = '#1b4a2a';
-
-        // Limpiamos el formulario (opcional, pero buena práctica después de enviar)
-        form.reset();
-
-        // Ocultar el mensaje después de 6 segundos
-        setTimeout(() => {
-          feedbackDiv.style.display = 'none';
-        }, 6000);
-      });
-
-      // Pequeño detalle: al hacer foco en los campos, el borde cambia (ya está en CSS)
-    })();
-
-<footer class="footer">
+  <footer class="footer">
     <div>
         <h3>Integrantes</h3>
     </div>
 
-     <div>
+    <div>
         <h3>Contacto</h3>
         <p>
             <a href="mailto:fauna@blogtecno.com">
@@ -164,13 +90,8 @@
     </div>
 
     <p>2026 Fauna de los Bosques de México. Todos los derechos reservados.</p>
-
   </footer>
 
-
-  </script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
-
 </body>
 </html>
-
